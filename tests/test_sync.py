@@ -40,6 +40,13 @@ class OfficialGuardTest(unittest.TestCase):
         with self.assertRaises(sync.SyncError):
             self.check(["17.249.8.0/24"], others=["17.249.0.0/16"])
 
+    def test_allows_a_declared_exception_inside_a_wider_rule(self):
+        src = dict(SRC, allow_overlap=["17.0.0.0/8"])
+        others = [(ipaddress.ip_network("17.0.0.0/8"), "IP-CIDR,17.0.0.0/8,X")]
+        sync.check_official(src, nets("17.249.0.0/16"), [], others)
+        with self.assertRaises(sync.SyncError):
+            sync.check_official(SRC, nets("17.249.0.0/16"), [], others)
+
     def test_rejects_a_source_that_lost_most_ranges(self):
         before = ["91.108.4.0/22", "91.108.8.0/22", "91.108.12.0/22"]
         with self.assertRaises(sync.SyncError):

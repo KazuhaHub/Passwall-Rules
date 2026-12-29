@@ -135,6 +135,8 @@ def check_official(src, nets, before, other_nets, force=False):
         if not n.is_global:
             raise SyncError("%s: %s is not public address space" % (sid, n))
         for m, text in other_nets:
+            if str(m) in src.get("allow_overlap", []):
+                continue  # a deliberate exception carved out of a wider rule
             if m.version == n.version and (n.subnet_of(m) or m.subnet_of(n)):
                 raise SyncError("%s: %s overlaps `%s`" % (sid, n, text))
     if force:
