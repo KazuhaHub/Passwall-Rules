@@ -1,0 +1,145 @@
+{
+  "upstream": {
+    "repo": "ACL4SSR/ACL4SSR",
+    "branch": "master",
+    "lists": [
+      {
+        "path": "Clash/LocalAreaNetwork.list",
+        "group": "🎯 全球直连"
+      },
+      {
+        "path": "Clash/UnBan.list",
+        "group": "🎯 全球直连"
+      },
+      {
+        "path": "Clash/BanAD.list",
+        "group": "🛑 广告拦截"
+      },
+      {
+        "path": "Clash/BanProgramAD.list",
+        "group": "🍃 应用净化"
+      },
+      {
+        "path": "Clash/Ruleset/GoogleFCM.list",
+        "group": "📢 谷歌FCM"
+      },
+      {
+        "path": "Clash/GoogleCN.list",
+        "group": "🎯 全球直连"
+      },
+      {
+        "path": "Clash/Ruleset/SteamCN.list",
+        "group": "🎯 全球直连"
+      },
+      {
+        "path": "Clash/Bing.list",
+        "group": "Ⓜ️ 微软Bing"
+      },
+      {
+        "path": "Clash/OneDrive.list",
+        "group": "Ⓜ️ 微软云盘"
+      },
+      {
+        "path": "Clash/Microsoft.list",
+        "group": "Ⓜ️ 微软服务"
+      },
+      {
+        "path": "Clash/Apple.list",
+        "group": "🍎 苹果服务"
+      },
+      {
+        "path": "Clash/Telegram.list",
+        "group": "📲 电报消息"
+      },
+      {
+        "path": "Clash/Ruleset/AI.list",
+        "group": "💬 Ai平台"
+      },
+      {
+        "path": "Clash/Ruleset/OpenAi.list",
+        "group": "💬 Ai平台"
+      },
+      {
+        "path": "Clash/Ruleset/NetEaseMusic.list",
+        "group": "🎶 网易音乐"
+      },
+      {
+        "path": "Clash/Ruleset/Epic.list",
+        "group": "🎮 游戏平台"
+      },
+      {
+        "path": "Clash/Ruleset/Origin.list",
+        "group": "🎮 游戏平台"
+      },
+      {
+        "path": "Clash/Ruleset/Sony.list",
+        "group": "🎮 游戏平台"
+      },
+      {
+        "path": "Clash/Ruleset/Steam.list",
+        "group": "🎮 游戏平台"
+      },
+      {
+        "path": "Clash/Ruleset/Nintendo.list",
+        "group": "🎮 游戏平台"
+      },
+      {
+        "path": "Clash/Ruleset/YouTube.list",
+        "group": "📹 油管视频"
+      },
+      {
+        "path": "Clash/Ruleset/Netflix.list",
+        "group": "🎥 奈飞视频"
+      },
+      {
+        "path": "Clash/Ruleset/Bahamut.list",
+        "group": "📺 巴哈姆特"
+      },
+      {
+        "path": "Clash/Ruleset/BilibiliHMT.list",
+        "group": "📺 哔哩哔哩"
+      },
+      {
+        "path": "Clash/Ruleset/Bilibili.list",
+        "group": "📺 哔哩哔哩"
+      },
+      {
+        "path": "Clash/ChinaMedia.list",
+        "group": "🌏 国内媒体"
+      },
+      {
+        "path": "Clash/ProxyMedia.list",
+        "group": "🌍 国外媒体"
+      },
+      {
+        "path": "Clash/ProxyGFWlist.list",
+        "group": "🚀 节点选择"
+      }
+    ]
+  },
+  "official": [
+    {
+      "id": "anthropic",
+      "url": "https://platform.claude.com/docs/en/api/ip-addresses.md",
+      "section": "Inbound IP addresses",
+      "group": "💬 Ai平台",
+      "whole_lines": true
+    },
+    {
+      "id": "telegram",
+      "url": "https://core.telegram.org/resources/cidr.txt",
+      "group": "📲 电报消息",
+      "whole_lines": true
+    }
+  ],
+  "watch": [
+    {
+      "id": "apple-push",
+      "url": "https://support.apple.com/en-us/102266",
+      "group": "📢 苹果推送",
+      "ignore": [
+        "17.0.0.0/8"
+      ]
+    }
+  ]
+}

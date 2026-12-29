@@ -1,0 +1,24 @@
+name: publish
+
+# A change to the rules on main becomes the next serial on the release branch.
+on:
+  push:
+    branches: [main]
+    paths: ['rules/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: tools/publish.sh

@@ -1,0 +1,2 @@
+# Upstream rules that must never be imported, one per line, in the upstream
+# form: KIND,value. The sync leaves these out without reporting them.

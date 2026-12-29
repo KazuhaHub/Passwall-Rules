@@ -1,0 +1,121 @@
+name: update
+
+# Daily: refresh the address ranges vendors publish and release them at once;
+# compare the vendor pages that are only watched. Weekly (and on demand): turn
+# the upstream's changes into a pull request for a person to read.
+on:
+  schedule:
+    - cron: '17 21 * * *'   # daily
+    - cron: '47 21 * * 0'   # weekly, upstream
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: Also sync the upstream lists
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+jobs:
+  official:
+    if: github.event.schedule != '47 21 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh official address ranges
+        run: python3 tools/sync.py official --write
+      - name: Release the change
+        run: |
+          if ! git diff --quiet; then
+            python3 -m unittest discover -s tests
+            git commit -qam "Update official address ranges"
+            git push -q origin HEAD:main
+          fi
+          # Always: it does nothing when the release branch is current, and it
+          # picks up a change whose publication failed on an earlier run.
+          tools/publish.sh
+      - name: Compare the watched pages
+        run: |
+          python3 tools/sync.py watch --report watch.md
+          title="Official address page differs from the rules"
+          number="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [ -s watch.md ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file watch.md
+            else
+              gh issue create --title "$title" --body-file watch.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "The pages match the rules again."
+          fi
+
+  upstream:
+    if: github.event.schedule == '47 21 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.upstream)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0   # the branch check below compares histories
+      - name: Apply the upstream's changes
+        run: python3 tools/sync.py upstream --write --report sync.md
+      - name: Open or refresh the pull request
+        run: |
+          if git diff --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          if python3 -m unittest discover -s tests > tests.log 2>&1; then
+            result="Tests pass on this branch."
+          else
+            result="**Tests fail on this branch.** See the log at the end."
+          fi
+          {
+            cat sync.md
+            echo
+            echo "$result Pull requests opened by this workflow do not start the test workflow, so the result above is from the sync run itself."
+            if [ "$result" != "Tests pass on this branch." ]; then
+              echo
+              echo '```'
+              tail -n 60 tests.log
+              echo '```'
+            fi
+          } > body.md
+          # Leave the branch alone once a person has pushed to it. A failed
+          # lookup stops the step rather than risk replacing their commits.
+          open_pr="$(gh pr list --head sync/upstream --state open --json number --jq '.[0].number // empty')"
+          lease="--force-with-lease=sync/upstream:"
+          if [ -n "$(git ls-remote --heads origin sync/upstream)" ]; then
+            git fetch -q origin sync/upstream
+            theirs="$(git rev-parse FETCH_HEAD)"
+            if [ -n "$open_pr" ] && [ -n "$(git log --format=%an "origin/main..$theirs" | grep -vxF 'github-actions[bot]' || true)" ]; then
+              echo "sync/upstream has commits from a person; not replacing it"
+              exit 0
+            fi
+            lease="--force-with-lease=sync/upstream:$theirs"
+          fi
+          git checkout -q -B sync/upstream
+          git commit -qam "Sync with the upstream lists"
+          git push -q "$lease" origin sync/upstream
+          if [ -n "$open_pr" ]; then
+            gh pr edit sync/upstream --body-file body.md
+          else
+            gh pr create --base main --head sync/upstream \
+              --title "Sync with the upstream lists" --body-file body.md
+          fi
