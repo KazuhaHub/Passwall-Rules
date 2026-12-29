@@ -48,8 +48,8 @@
 保留现有规则，不会发布。核对来源后可在本地加 `--force` 重跑（宽度和重叠两项不可跳过）。由工作流开出的 PR 不会触发 `test`，所以同步时已跑过检查并把结果写在 PR 正文里；
 合并后 `publish` 会再跑一遍。
 
-仓库设置里要开启「Allow GitHub Actions to create and approve pull requests」，否则上游同步
-开不了 PR。仓库长期没有活动时 GitHub 会停用定时任务，届时在 Actions 页面重新启用即可。
+组织设置若不允许工作流开 PR（「Allow GitHub Actions to create and approve pull requests」），
+上游同步会改为开一个 issue，里面有一键创建 PR 的链接；由人创建的 PR 会正常触发 `test`。仓库长期没有活动时 GitHub 会停用定时任务，届时在 Actions 页面重新启用即可。
 
 ## 发布格式
 

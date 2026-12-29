@@ -115,7 +115,22 @@ jobs:
           git push -q "$lease" origin sync/upstream
           if [ -n "$open_pr" ]; then
             gh pr edit sync/upstream --body-file body.md
-          else
-            gh pr create --base main --head sync/upstream \
-              --title "Sync with the upstream lists" --body-file body.md
+          elif ! gh pr create --base main --head sync/upstream \
+              --title "Sync with the upstream lists" --body-file body.md; then
+            # The organization may not let workflows open pull requests. The
+            # branch is pushed either way: say so in an issue with a link that
+            # opens the pull request in one click.
+            {
+              echo "The upstream sync is on the \`sync/upstream\` branch. Open the pull request:"
+              echo "https://github.com/${GITHUB_REPOSITORY}/compare/main...sync/upstream?expand=1"
+              echo
+              cat body.md
+            } > issue.md
+            title="Upstream sync is ready for review"
+            number="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file issue.md
+            else
+              gh issue create --title "$title" --body-file issue.md
+            fi
           fi
