@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "serial": 1,
+  "released_at": "2026-12-29T10:18:34Z",
+  "file": "archive/default-rules-1.yaml",
+  "size": 406951,
+  "sha256": "158bb2927a3cd17aff1657840ee9bb660004f0630db3224108f723d3afd0fdd3",
+  "content_sha256": "ba87ca5f1bfba0962208e0f1bf2b009acc03cabacfe490a99e3dbf0d36d7c112",
+  "rules": 8015,
+  "proxy_group_order": [
+    "🚀 节点选择",
+    "🎮 UDP控制",
+    "⚡ QUIC控制",
+    "📡 STUN控制",
+    "🇨🇳 中国大陆",
+    "🐧 腾讯",
+    "💬 Ai平台",
+    "📹 油管视频",
+    "🎥 奈飞视频",
+    "📺 巴哈姆特",
+    "🌍 国外媒体",
+    "🎮 游戏平台",
+    "📲 电报消息",
+    "Ⓜ️ 微软Bing",
+    "📢 谷歌FCM",
+    "📢 苹果推送",
+    "🌏 国内媒体",
+    "📺 哔哩哔哩",
+    "Ⓜ️ 微软云盘",
+    "Ⓜ️ 微软服务",
+    "🍎 苹果服务",
+    "🎶 网易音乐",
+    "🎯 全球直连",
+    "🛑 广告拦截",
+    "🍃 应用净化",
+    "🐟 漏网之鱼"
+  ],
+  "sources": {
+    "upstream": {},
+    "official": [
+      "anthropic",
+      "telegram"
+    ]
+  }
+}
