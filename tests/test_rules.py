@@ -94,6 +94,12 @@ class RulesTest(unittest.TestCase):
             "api.push.apple.com": "📢 苹果推送",
             "www.apple.com": "🍎 苹果服务",
             "claude.ai": "💬 Ai平台",
+            "www.meta.ai": "💬 Ai平台",
+            "ai.meta.com": "💬 Ai平台",
+            "aidemos.meta.com": "💬 Ai平台",
+            "www.llama.com": "💬 Ai平台",
+            "applink.muse.ai": "💬 Ai平台",
+            "www.meta.com": "🚀 节点选择",
         }.items():
             self.assertEqual(route_domain(self.rules, host), want, host)
 
@@ -102,7 +108,8 @@ class RulesTest(unittest.TestCase):
                       if r.kind == "NETWORK" and r.value.lower() == "udp"), default=-1)
         self.assertGreaterEqual(udp_at, 0, "general UDP rule not found")
         special = {"kazuha.org", "kazuha.us", "sydney.bing.com", "copilot.microsoft.com",
-                   "copilot.cloud.microsoft", "ai.azure.com", "openaiapi-site.azureedge.net"}
+                   "copilot.cloud.microsoft", "ai.azure.com", "openaiapi-site.azureedge.net",
+                   "ai.meta.com", "aidemos.meta.com", "llama.com", "muse.ai"}
         for i, r in enumerate(self.rules):
             if r.value in special:
                 self.assertGreater(i, udp_at, "%s comes before the general UDP rule" % r.value)
