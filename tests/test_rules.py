@@ -94,6 +94,9 @@ class RulesTest(unittest.TestCase):
             "api.push.apple.com": "📢 苹果推送",
             "www.apple.com": "🍎 苹果服务",
             "claude.ai": "💬 Ai平台",
+            "www.hulu.com": "🎬 葫芦视频 Hulu",
+            "play.hulustream.com": "🎬 葫芦视频 Hulu",
+            "www.hulu.jp": "🌍 国外媒体",
             "www.meta.ai": "💬 Ai平台",
             "ai.meta.com": "💬 Ai平台",
             "aidemos.meta.com": "💬 Ai平台",
@@ -127,6 +130,10 @@ class RulesTest(unittest.TestCase):
     def test_only_supported_rule_kinds(self):
         for line, r in self.indexed:
             self.assertIn(r.kind, rulesfile.SUPPORTED_KINDS, "line %d" % (line + 1))
+
+    def test_ai_group_is_listed_right_after_the_main_selector(self):
+        # The service group most often pinned to an exit of its own.
+        self.assertEqual(self.rf.group_order()[:3], ["🚀 节点选择", "💬 Ai平台", "🎮 UDP控制"])
 
     def test_every_target_is_a_declared_group(self):
         groups = set(self.rf.group_order())
