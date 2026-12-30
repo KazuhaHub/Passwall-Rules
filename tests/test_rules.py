@@ -103,6 +103,9 @@ class RulesTest(unittest.TestCase):
             "www.llama.com": "💬 Ai平台",
             "applink.muse.ai": "💬 Ai平台",
             "www.meta.com": "🚀 节点选择",
+            "chat.com": "💬 Ai平台",
+            "www.chat.com": "💬 Ai平台",
+            "www.snapchat.com": "🚀 节点选择",
         }.items():
             self.assertEqual(route_domain(self.rules, host), want, host)
 

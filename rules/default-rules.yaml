@@ -127,6 +127,9 @@ content: |
   - DOMAIN-SUFFIX,muse.ai,💬 Ai平台
   - DOMAIN-SUFFIX,metaaiusercontent.com,💬 Ai平台
   - DOMAIN-SUFFIX,metaaivm.com,💬 Ai平台
+  # chat.com is OpenAI's: it redirects to chatgpt.com. The proxy list names it
+  # too, which would send it to the main selector instead.
+  - DOMAIN-SUFFIX,chat.com,💬 Ai平台
   - DOMAIN,instant.arubanetworks.com,🎯 全球直连
   - DOMAIN,setmeup.arubanetworks.com,🎯 全球直连
   - DOMAIN,router.asus.com,🎯 全球直连
@@ -8226,7 +8229,6 @@ content: |
   - DOMAIN-SUFFIX,canva.com,🚀 节点选择
   - DOMAIN-SUFFIX,cchostvps.xyz,🚀 节点选择
   - DOMAIN-SUFFIX,cerebras.ai,🚀 节点选择
-  - DOMAIN-SUFFIX,chat.com,🚀 节点选择
   - DOMAIN-SUFFIX,chatgpt.site,🚀 节点选择
   - DOMAIN-SUFFIX,chatpdf.com,🚀 节点选择
   - DOMAIN-SUFFIX,chii.in,🚀 节点选择
