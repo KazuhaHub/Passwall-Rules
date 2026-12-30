@@ -79,8 +79,8 @@ v1/archive/default-rules-<serial>.yaml  每个版本的不可变副本
 
 地址：
 
-- `https://raw.githubusercontent.com/KazuhaHub/passwall-rules/release/v1/index.json`
-- `https://cdn.jsdelivr.net/gh/KazuhaHub/passwall-rules@release/v1/index.json`（镜像，有延迟）
+- `https://raw.githubusercontent.com/KazuhaHub/Passwall-Rules/release/v1/index.json`
+- `https://cdn.jsdelivr.net/gh/KazuhaHub/Passwall-Rules@release/v1/index.json`（镜像，有延迟）
 
 规则包不含 `proxy_group_members`、`proxy_group_options` 等部署自己的配置。
 
