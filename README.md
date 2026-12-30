@@ -8,7 +8,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `rules/default-rules.yaml` | 规则集本体，也是发布出去的文件。面板规则集的格式：`proxy_group_order` 加 `content` 里每行一条 Mihomo 规则 |
+| `rules/default-rules.yaml` | 规则集本体，发布时在它上面加一个 `official` 版本块。面板规则集的格式：`proxy_group_order` 加 `content` 里每行一条 Mihomo 规则 |
 | `sources.json` | 来源配置：上游列表各自归到哪个分组、哪些官方地址页自动取用、哪些只做比对 |
 | `sources.lock.json` | 上次同步到的上游提交，以及上次从官方取到的网段 |
 | `overlay/exclude.list` | 永不从上游导入的规则 |

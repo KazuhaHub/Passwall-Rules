@@ -142,6 +142,20 @@ class RulesTest(unittest.TestCase):
             self.assertTrue(r.target in groups or r.target in rulesfile.BUILTIN_TARGETS,
                             "line %d targets %r, not in proxy_group_order" % (line + 1, r.target))
 
+    def test_source_can_be_stamped_on_publishing(self):
+        # A YAML parser drops blank lines at the end of the rules, so a digest
+        # taken here would differ from the panel's; and the `official` block
+        # belongs to the published file only.
+        self.assertTrue(self.rf.lines[-1].strip(), "the rules end with a blank line")
+        self.assertFalse([l for l in self.rf.header if l.startswith("official:")])
+        self.assertEqual(self.rf.header.count("proxy_group_order:"), 1)
+        for line in self.rf.header:
+            s = line.strip()
+            if s.startswith("- "):
+                # The order is read without a YAML parser: plain single-quoted
+                # names only.
+                self.assertRegex(s, r"^- '[^'\\#]+'$", "group order entry %r" % s)
+
     def test_ends_with_one_match(self):
         self.assertEqual([r.kind for r in self.rules].count("MATCH"), 1)
         self.assertEqual(self.rules[-1].kind, "MATCH")

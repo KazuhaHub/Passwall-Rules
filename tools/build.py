@@ -50,6 +50,15 @@ def main():
             print("rules unchanged since serial %d" % prev["serial"])
             return 3
         serial = int(prev["serial"]) + 1
+    # Both would publish a file the panel refuses: a parser drops blank lines
+    # at the end of the block, so the digest here would not be the one it
+    # computes; and a second `official` key is not valid YAML.
+    if not rf.lines or not rf.lines[-1].strip():
+        print("the rules end with a blank line", file=sys.stderr)
+        return 1
+    if any(line.startswith("official:") for line in rf.header):
+        print("the source already has an `official` block; it is added on publishing", file=sys.stderr)
+        return 1
     order = rf.group_order()
     order_sha = hashlib.sha256("\n".join(order).encode("utf-8")).hexdigest()
     at = rf.header.index("proxy_group_order:")
