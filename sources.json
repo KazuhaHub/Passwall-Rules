@@ -130,16 +130,18 @@
       "url": "https://core.telegram.org/resources/cidr.txt",
       "group": "📲 电报消息",
       "whole_lines": true
-    }
-  ],
-  "watch": [
+    },
     {
       "id": "apple-push",
       "url": "https://support.apple.com/en-us/102266",
       "group": "📢 苹果推送",
       "ignore": [
         "17.0.0.0/8"
+      ],
+      "allow_overlap": [
+        "17.0.0.0/8"
       ]
     }
-  ]
+  ],
+  "watch": []
 }

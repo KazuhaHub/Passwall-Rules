@@ -135,6 +135,8 @@ def check_official(src, nets, before, other_nets, force=False):
         if not n.is_global:
             raise SyncError("%s: %s is not public address space" % (sid, n))
         for m, text in other_nets:
+            if str(m) in src.get("allow_overlap", []):
+                continue  # a deliberate exception carved out of a wider rule
             if m.version == n.version and (n.subnet_of(m) or m.subnet_of(n)):
                 raise SyncError("%s: %s overlaps `%s`" % (sid, n, text))
     if force:
@@ -162,13 +164,12 @@ def sync_official(args):
     lock = load_json(LOCK)
     rf = rulesfile.RulesFile(RULES)
     changed = False
+    failures = []
     for src in sources.get("official", []):
         block_id = "official:" + src["id"]
         span = rf.block(block_id)
         if span is None:
             raise SyncError("managed block %s is missing from the rules" % block_id)
-        nets = source_cidrs(src)
-        published = sorted(str(n) for n in nets)
         before = lock.setdefault("official", {}).get(src["id"], {}).get("ranges", [])
         start, end = span
         # Ranges a hand-written rule of the same group already covers stay out
@@ -176,7 +177,16 @@ def sync_official(args):
         outside = rulesfile.Matcher([(i, r) for i, r in rf.rules() if not start < i < end]).nets
         own = [n for _, r, n in outside if r.target == src["group"]]
         others = [(n, r.text()[2:]) for _, r, n in outside if r.target != src["group"]]
-        check_official(src, nets, before, others, args.force)
+        # A source that cannot be read or fails a guard keeps its present
+        # block; the other sources are still applied, and the run fails at
+        # the end so that someone looks.
+        try:
+            nets = source_cidrs(src)
+            check_official(src, nets, before, others, args.force)
+        except SyncError as e:
+            failures.append(str(e))
+            continue
+        published = sorted(str(n) for n in nets)
         lines = []
         for n in nets:
             if any(m.version == n.version and n.subnet_of(m) for m in own):
@@ -193,7 +203,9 @@ def sync_official(args):
         rf.save()
         save_json(LOCK, lock)
     print("official: %s" % ("changed" if changed else "no change"))
-    return 0
+    for failure in failures:
+        print("official: left as it was: %s" % failure, file=sys.stderr)
+    return 1 if failures else 0
 
 
 # ------------------------------------------------------------------- watch
