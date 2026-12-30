@@ -71,8 +71,13 @@ v1/archive/default-rules-<serial>.yaml  每个版本的不可变副本
 | `file` | 该版本的不可变副本，相对 `v1/` |
 | `size`、`sha256` | 该文件的字节数与 SHA-256 |
 | `content_sha256` | `content` 块的 SHA-256（按 YAML 解析出的字符串：LF 换行，末尾一个换行） |
+| `order_sha256` | 分组顺序的 SHA-256（分组名用换行连接） |
+| `source_sha256` | 加版本印记之前的源文件的 SHA-256，用来判断规则是否有变化 |
 | `proxy_group_order` | 官方的分组顺序 |
 | `sources` | 生成时的上游提交与官方来源 |
+
+发布的规则文件比源文件多一个 `official` 块（`serial`、`content_sha256`、`order_sha256`），写明自己是
+哪个版本。面板用它判断已安装的规则是否仍是官方原样，定义必须与面板一致，不要手改。
 
 完整性靠 HTTPS 加 `sha256`：先取 `index.json`，再按 `file` 取规则文件并核对摘要。没有签名，
 信任等级与直接从本仓库下载相同。

@@ -6,6 +6,13 @@
 Emits DIR/v1/index.json, DIR/v1/default-rules.yaml and an immutable copy under
 DIR/v1/archive/. The serial goes up by one whenever the rules differ from the
 previous index; an unchanged file republishes nothing (exit code 3).
+
+The published file is the source plus an `official` block that names the
+release: its serial and the digests of its rules and of its group order. The
+panel compares those digests with the file it has installed to tell official
+rules from edited ones, so the definitions here and there must agree:
+content_sha256 is the SHA-256 of the `content` block as a YAML parser returns
+it, order_sha256 that of the group names joined by a line feed.
 """
 
 import argparse
@@ -31,16 +38,32 @@ def main():
     args = p.parse_args()
 
     rf = rulesfile.RulesFile(RULES)
-    body = rf.text().encode("utf-8")
-    sha = hashlib.sha256(body).hexdigest()
+    # The published file carries its serial, so "unchanged" is judged on the
+    # source. An index from before stamps has no source digest and is
+    # republished once.
+    source_sha = hashlib.sha256(rf.text().encode("utf-8")).hexdigest()
     serial = 1
     if args.prev and os.path.exists(args.prev):
         with open(args.prev, encoding="utf-8") as f:
             prev = json.load(f)
-        if prev.get("sha256") == sha:
+        if prev.get("source_sha256") == source_sha:
             print("rules unchanged since serial %d" % prev["serial"])
             return 3
         serial = int(prev["serial"]) + 1
+    order = rf.group_order()
+    order_sha = hashlib.sha256("\n".join(order).encode("utf-8")).hexdigest()
+    at = rf.header.index("proxy_group_order:")
+    header = rf.header[:at] + [
+        "# Which official release these rules are. Written when the rules are",
+        "# published; the panel reads it to tell official rules from edited ones,",
+        "# so do not change it by hand.",
+        "official:",
+        "  serial: %d" % serial,
+        "  content_sha256: %s" % rf.content_sha256(),
+        "  order_sha256: %s" % order_sha,
+    ] + rf.header[at:]
+    body = ("\n".join(header + [rulesfile.INDENT + line if line else "" for line in rf.lines]) + "\n").encode("utf-8")
+    sha = hashlib.sha256(body).hexdigest()
     with open(os.path.join(ROOT, "sources.lock.json"), encoding="utf-8") as f:
         lock = json.load(f)
 
@@ -57,11 +80,13 @@ def main():
         "file": archive,
         "size": len(body),
         "sha256": sha,
+        "source_sha256": source_sha,
         # SHA-256 of the `content` block scalar as a YAML parser returns it
         # (LF line endings, one trailing newline).
         "content_sha256": rf.content_sha256(),
         "rules": len(rf.rules()),
-        "proxy_group_order": rf.group_order(),
+        "order_sha256": order_sha,
+        "proxy_group_order": order,
         "sources": {
             "upstream": lock.get("upstream", {}),
             "official": sorted(lock.get("official", {})),
