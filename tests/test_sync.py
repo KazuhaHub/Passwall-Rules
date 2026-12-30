@@ -59,6 +59,48 @@ class OfficialGuardTest(unittest.TestCase):
             self.check(many + ["149.154.160.0/20"], before=["149.154.160.0/20"])
 
 
+class OfficialIsolationTest(unittest.TestCase):
+    """One source that cannot be read must not hold back the others."""
+
+    def test_a_failing_source_leaves_the_others_applied(self):
+        import json
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        saved = (sync.RULES, sync.LOCK, sync.source_cidrs)
+        self.addCleanup(lambda: setattr(sync, "RULES", saved[0]))
+        self.addCleanup(lambda: setattr(sync, "LOCK", saved[1]))
+        self.addCleanup(lambda: setattr(sync, "source_cidrs", saved[2]))
+        for name in ("RULES", "LOCK"):
+            copy = os.path.join(tmp, os.path.basename(getattr(sync, name)))
+            shutil.copy(getattr(sync, name), copy)
+            setattr(sync, name, copy)
+        with open(sync.LOCK, encoding="utf-8") as f:
+            before = json.load(f)["official"]
+
+        def fake(src):
+            if src["id"] == "telegram":
+                return nets(*(before["telegram"]["ranges"] + ["95.161.64.0/20"]))
+            if src["id"] == "anthropic":
+                raise sync.SyncError("fetch failed")
+            return nets(*before[src["id"]]["ranges"])
+
+        sync.source_cidrs = fake
+
+        class Args:
+            write = True
+            force = False
+
+        self.assertNotEqual(sync.sync_official(Args()), 0)
+        with open(sync.LOCK, encoding="utf-8") as f:
+            after = json.load(f)["official"]
+        self.assertIn("95.161.64.0/20", after["telegram"]["ranges"])
+        self.assertEqual(after["anthropic"], before["anthropic"])
+        with open(sync.RULES, encoding="utf-8") as f:
+            self.assertIn("IP-CIDR,95.161.64.0/20,", f.read())
+
+
 class ExtractTest(unittest.TestCase):
     def test_whole_lines_ignores_ranges_in_prose(self):
         text = "160.79.104.0/23\n`153.61.224.0/22`\nThe range 160.79.104.0/21 is outbound.\n2607:6bc0::/48\n"
