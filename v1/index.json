@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "serial": 1,
-  "released_at": "2026-12-29T10:18:34Z",
-  "file": "archive/default-rules-1.yaml",
-  "size": 406951,
-  "sha256": "158bb2927a3cd17aff1657840ee9bb660004f0630db3224108f723d3afd0fdd3",
-  "content_sha256": "ba87ca5f1bfba0962208e0f1bf2b009acc03cabacfe490a99e3dbf0d36d7c112",
-  "rules": 8015,
+  "serial": 2,
+  "released_at": "2026-12-30T01:49:06Z",
+  "file": "archive/default-rules-2.yaml",
+  "size": 426703,
+  "sha256": "be1724299daff1a0b07af6386dc8b557ff1ad609d5146ed81af1c26247e4e2b7",
+  "content_sha256": "8984c890f925f20679417944a723b787613ffb72ab5b4bd92f04c4b0b24d0398",
+  "rules": 8420,
   "proxy_group_order": [
     "🚀 节点选择",
     "🎮 UDP控制",
@@ -36,7 +36,10 @@
     "🐟 漏网之鱼"
   ],
   "sources": {
-    "upstream": {},
+    "upstream": {
+      "commit": "a901ebd628df86146e4cea79a458b13c1c824843",
+      "repo": "ACL4SSR/ACL4SSR"
+    },
     "official": [
       "anthropic",
       "telegram"
