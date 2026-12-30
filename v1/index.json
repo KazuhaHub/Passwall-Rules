@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "serial": 3,
-  "released_at": "2026-12-30T01:52:05Z",
-  "file": "archive/default-rules-3.yaml",
-  "size": 427478,
-  "sha256": "79f7986545efa62781f352855acc8b3754d3567054788dde54c3c0003dd9ec4d",
-  "content_sha256": "a777fba76166d90f851e2484b722b5693dabb41952fbec840abfc0ef50850c60",
+  "serial": 4,
+  "released_at": "2026-12-30T01:52:38Z",
+  "file": "archive/default-rules-4.yaml",
+  "size": 427534,
+  "sha256": "ab553ba296f4190a88c240268efae27f7ab820af2097470428201b13b8a2470f",
+  "content_sha256": "1a884864bb78eebb0b77ae823ae43d99bea73bbb2fe74a91b871836125f52217",
   "rules": 8424,
   "proxy_group_order": [
     "🚀 节点选择",
@@ -42,6 +42,7 @@
     },
     "official": [
       "anthropic",
+      "apple-push",
       "telegram"
     ]
   }
