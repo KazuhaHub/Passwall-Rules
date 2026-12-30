@@ -110,6 +110,20 @@ content: |
   - DOMAIN-SUFFIX,copilot.cloud.microsoft,💬 Ai平台
   - DOMAIN-SUFFIX,ai.azure.com,💬 Ai平台
   - DOMAIN-SUFFIX,openaiapi-site.azureedge.net,💬 Ai平台
+  # Meta's AI products beyond meta.ai (which the AI list below has). Meta
+  # publishes no list of these hosts. ai.meta.com and aidemos.meta.com are
+  # Meta's own AI site and must come ahead of the meta.com rule of the proxy
+  # list; llama.com redirects to Meta's developer site; muse.ai is "Muse, your
+  # personal AI agent from Meta" by its own page. The last two are named in
+  # v2fly's meta-ai list only: their bare names do not resolve, so they are
+  # taken on the strength of the name. Meta AI inside Facebook, Instagram and
+  # WhatsApp shares those apps' hosts and stays with them.
+  - DOMAIN-SUFFIX,ai.meta.com,💬 Ai平台
+  - DOMAIN-SUFFIX,aidemos.meta.com,💬 Ai平台
+  - DOMAIN-SUFFIX,llama.com,💬 Ai平台
+  - DOMAIN-SUFFIX,muse.ai,💬 Ai平台
+  - DOMAIN-SUFFIX,metaaiusercontent.com,💬 Ai平台
+  - DOMAIN-SUFFIX,metaaivm.com,💬 Ai平台
   - DOMAIN,instant.arubanetworks.com,🎯 全球直连
   - DOMAIN,setmeup.arubanetworks.com,🎯 全球直连
   - DOMAIN,router.asus.com,🎯 全球直连
@@ -8360,7 +8374,6 @@ content: |
   - DOMAIN-SUFFIX,mcusercontent.com,🚀 节点选择
   - DOMAIN-SUFFIX,mediamatters.org,🚀 节点选择
   - DOMAIN-SUFFIX,megaphone.fm,🚀 节点选择
-  - DOMAIN-SUFFIX,metaaivm.com,🚀 节点选择
   - DOMAIN-SUFFIX,metamask.io,🚀 节点选择
   - DOMAIN-SUFFIX,mhwindow.org,🚀 节点选择
   - DOMAIN-SUFFIX,mij.rip,🚀 节点选择
@@ -8376,7 +8389,6 @@ content: |
   - DOMAIN-SUFFIX,moomooequity.com,🚀 节点选择
   - DOMAIN-SUFFIX,moomootrustee.com,🚀 节点选择
   - DOMAIN-SUFFIX,mosavi.io,🚀 节点选择
-  - DOMAIN-SUFFIX,muse.ai,🚀 节点选择
   - DOMAIN-SUFFIX,namu.wiki,🚀 节点选择
   - DOMAIN-SUFFIX,nationthailand.com,🚀 节点选择
   - DOMAIN-SUFFIX,naver.com,🚀 节点选择
