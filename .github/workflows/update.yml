@@ -9,12 +9,7 @@ on:
     - cron: '47 21 * * 0'   # weekly, upstream
   workflow_dispatch:
     inputs:
-    
-      - name: Fail when a source could not be refreshed
-        if: steps.refresh.outputs.failed == '1'
-        run: exit 1
-
-  upstream:
+      upstream:
         description: Also sync the upstream lists
         type: boolean
         default: true
@@ -72,6 +67,9 @@ jobs:
           elif [ -n "$number" ]; then
             gh issue close "$number" --comment "The pages match the rules again."
           fi
+      - name: Fail when a source could not be refreshed
+        if: steps.refresh.outputs.failed == '1'
+        run: exit 1
 
   upstream:
     if: github.event.schedule == '47 21 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.upstream)
