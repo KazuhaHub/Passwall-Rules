@@ -39,7 +39,10 @@ jobs:
         with:
           ref: main
       - name: Refresh official address ranges
-        run: python3 tools/sync.py official --write
+        id: refresh
+        # A source that fails keeps its present ranges; the others are still
+        # released, and the last step fails the run.
+        run: python3 tools/sync.py official --write || echo "failed=1" >> "$GITHUB_OUTPUT"
       - name: Release the change
         run: |
           if ! git diff --quiet; then
@@ -64,6 +67,9 @@ jobs:
           elif [ -n "$number" ]; then
             gh issue close "$number" --comment "The pages match the rules again."
           fi
+      - name: Fail when a source could not be refreshed
+        if: steps.refresh.outputs.failed == '1'
+        run: exit 1
 
   upstream:
     if: github.event.schedule == '47 21 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.upstream)
