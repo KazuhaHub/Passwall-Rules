@@ -27,5 +27,9 @@
       ],
       "url": "https://core.telegram.org/resources/cidr.txt"
     }
+  },
+  "upstream": {
+    "commit": "a901ebd628df86146e4cea79a458b13c1c824843",
+    "repo": "ACL4SSR/ACL4SSR"
   }
 }
