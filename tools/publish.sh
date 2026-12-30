@@ -11,6 +11,12 @@ trap 'git worktree remove --force "$work" 2>/dev/null || true' EXIT
 if git ls-remote --exit-code --heads origin release >/dev/null 2>&1; then
   git fetch --quiet origin release
   git worktree add --quiet --detach "$work" origin/release
+  # Without the index the serial would start again at 1 and overwrite what
+  # is published under it.
+  if [ ! -s "$work/v1/index.json" ]; then
+    echo "the release branch has no v1/index.json; refusing to renumber" >&2
+    exit 1
+  fi
 else
   git worktree add --quiet --detach "$work"
   git -C "$work" checkout --quiet --orphan release

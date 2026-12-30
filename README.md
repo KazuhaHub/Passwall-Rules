@@ -8,7 +8,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `rules/default-rules.yaml` | 规则集本体，也是发布出去的文件。面板规则集的格式：`proxy_group_order` 加 `content` 里每行一条 Mihomo 规则 |
+| `rules/default-rules.yaml` | 规则集本体，发布时在它上面加一个 `official` 版本块。面板规则集的格式：`proxy_group_order` 加 `content` 里每行一条 Mihomo 规则 |
 | `sources.json` | 来源配置：上游列表各自归到哪个分组、哪些官方地址页自动取用、哪些只做比对 |
 | `sources.lock.json` | 上次同步到的上游提交，以及上次从官方取到的网段 |
 | `overlay/exclude.list` | 永不从上游导入的规则 |
@@ -71,8 +71,13 @@ v1/archive/default-rules-<serial>.yaml  每个版本的不可变副本
 | `file` | 该版本的不可变副本，相对 `v1/` |
 | `size`、`sha256` | 该文件的字节数与 SHA-256 |
 | `content_sha256` | `content` 块的 SHA-256（按 YAML 解析出的字符串：LF 换行，末尾一个换行） |
+| `order_sha256` | 分组顺序的 SHA-256（分组名用换行连接） |
+| `source_sha256` | 加版本印记之前的源文件的 SHA-256，用来判断规则是否有变化 |
 | `proxy_group_order` | 官方的分组顺序 |
 | `sources` | 生成时的上游提交与官方来源 |
+
+发布的规则文件比源文件多一个 `official` 块（`serial`、`content_sha256`、`order_sha256`），写明自己是
+哪个版本。面板用它判断已安装的规则是否仍是官方原样，定义必须与面板一致，不要手改。
 
 完整性靠 HTTPS 加 `sha256`：先取 `index.json`，再按 `file` 取规则文件并核对摘要。没有签名，
 信任等级与直接从本仓库下载相同。
